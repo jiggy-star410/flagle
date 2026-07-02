@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flagle — 1v1 Flag Duel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- AUTH SCREEN -->
+  <section id="screen-auth" class="screen">
+    <div class="auth-card">
+      <h1 class="logo">🏁 FLAGLE</h1>
+      <p class="tagline">1v1 flag duels. First to name it wins.</p>
+      <div class="tabs">
+        <button id="tab-login" class="tab active">Log in</button>
+        <button id="tab-signup" class="tab">Sign up</button>
+      </div>
+      <form id="auth-form">
+        <input id="auth-username" type="text" placeholder="Username" autocomplete="username" class="hidden" maxlength="16" />
+        <input id="auth-email" type="email" placeholder="Email" autocomplete="email" required />
+        <input id="auth-password" type="password" placeholder="Password" autocomplete="current-password" required minlength="6" />
+        <button type="submit" id="auth-submit" class="btn primary">Log in</button>
+      </form>
+      <div id="google-btn-wrap"></div>
+      <p id="auth-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="screen hidden">
+    <header class="topbar">
+      <span class="logo small">🏁 FLAGLE</span>
+      <span id="home-username" class="username"></span>
+      <button id="btn-logout" class="btn ghost">Log out</button>
+    </header>
+    <div class="home-main">
+      <div class="stats-row">
+        <div class="stat"><span id="stat-points">0</span><label>points</label></div>
+        <div class="stat streak"><span id="stat-streak">0</span><label>🔥 streak</label></div>
+        <div class="stat"><span id="stat-wins">0</span><label>wins</label></div>
+        <div class="stat"><span id="stat-played">0</span><label>played</label></div>
+      </div>
+      <button id="btn-play" class="btn primary huge">PLAY</button>
+      <label class="toggle-row">
+        <input type="checkbox" id="auto-requeue" />
+        <span>Auto-queue next match after a win</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="camera-on" />
+        <span>📷 Camera on — face your opponent</span>
+      </label>
+      <div class="boards">
+        <div class="board">
+          <h3>Today</h3>
+          <ol id="board-daily"></ol>
+        </div>
+        <div class="board">
+          <h3>All-time</h3>
+          <ol id="board-alltime"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCHING SCREEN -->
+  <section id="screen-search" class="screen hidden">
+    <div class="center-col">
+      <div class="spinner"></div>
+      <h2>Searching for opponent…</h2>
+      <button id="btn-cancel-search" class="btn ghost">Cancel</button>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen hidden">
+    <div class="game-top">
+      <div class="player you">
+        <span id="game-you-name"></span>
+        <span id="game-you-streak" class="mini-streak"></span>
+      </div>
+      <div class="score-box">
+        <span id="score-you">0</span>
+        <span class="score-sep">–</span>
+        <span id="score-opp">0</span>
+      </div>
+      <div class="player opp">
+        <span id="game-opp-name"></span>
+        <span id="opp-typing" class="typing-dot hidden">✍️ typing…</span>
+      </div>
+    </div>
+    <div id="video-row" class="video-row hidden">
+      <div class="video-box">
+        <video id="video-local" autoplay playsinline muted></video>
+        <span class="video-tag">You</span>
+      </div>
+      <span class="vs-badge">VS</span>
+      <div class="video-box">
+        <video id="video-remote" autoplay playsinline></video>
+        <span class="video-tag" id="remote-video-tag">Opponent</span>
+        <div id="remote-cam-off" class="cam-off">📷 off</div>
+      </div>
+    </div>
+    <div class="round-info">
+      <span id="round-label">Round 1</span>
+      <span id="difficulty-label" class="difficulty"></span>
+      <div class="timebar"><div id="timebar-fill"></div></div>
+    </div>
+    <div class="flag-zone">
+      <img id="flag-img" alt="Mystery flag" draggable="false" />
+      <div id="round-msg" class="round-msg hidden"></div>
+    </div>
+    <form id="guess-form" autocomplete="off">
+      <input id="guess-input" type="text" placeholder="Type the country name…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" />
+      <button type="submit" class="btn primary">Go</button>
+    </form>
+    <p id="guess-feedback" class="feedback"></p>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screen-result" class="screen hidden">
+    <div class="center-col">
+      <h1 id="result-title"></h1>
+      <p id="result-score" class="result-score"></p>
+      <p id="result-streak" class="result-streak"></p>
+      <div class="result-btns">
+        <button id="btn-again" class="btn primary big">Play again</button>
+        <button id="btn-home" class="btn ghost">Home</button>
+      </div>
+      <p id="requeue-note" class="requeue-note hidden">Auto-queuing next match…</p>
+    </div>
+  </section>
+
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
