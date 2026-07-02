@@ -1,0 +1,4 @@
+node_modules/
+flagle.db*
+*.log
+.env
